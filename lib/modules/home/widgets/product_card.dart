@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
+import 'package:starter_kit/core/routing/routes.dart';
 import '../../../core/models/product.dart';
 
 class ProductCard extends StatelessWidget {
@@ -46,7 +48,13 @@ class ProductCard extends StatelessWidget {
                 SizedBox(
                   width: double.infinity,
                   child: ElevatedButton(
-                    onPressed: () {},
+                    onPressed: () {
+                      context.pushNamed(
+                        AppRoutes.profile,
+                        // pathParameters: {'id': '500'},
+                        // queryParameters: {'id': '999'},
+                      );
+                    },
                     style: ElevatedButton.styleFrom(
                       backgroundColor: Colors.deepPurple,
                       padding: const EdgeInsets.symmetric(vertical: 12),

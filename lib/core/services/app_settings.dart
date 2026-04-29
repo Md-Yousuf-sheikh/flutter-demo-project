@@ -11,7 +11,7 @@ class AppSettings {
   static AppSettings get instance => _instance;
 
   // Default values for settings.
-  static const Locale _defaultLocale = Locale('ar', 'SA');
+  static const Locale _defaultLocale = Locale('en', 'US');
   static const ThemeMode _defaultThemeMode = ThemeMode.light;
 
   // Notifiers for reactive updates.

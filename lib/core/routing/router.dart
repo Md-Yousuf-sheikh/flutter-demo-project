@@ -3,6 +3,7 @@ import 'package:flutter/foundation.dart' show kDebugMode;
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
+import 'package:starter_kit/modules/profile/profile_screen.dart';
 import '../helpers/local_storage.dart';
 import '../../modules/home/home_screen.dart';
 import '../utils/constants.dart';
@@ -49,6 +50,11 @@ class AppRouter {
       path: PageRoutes.login,
       name: AppRoutes.login,
       builder: (context, state) => const Scaffold(),
+    ),
+    GoRoute(
+      path: PageRoutes.profile,
+      name: AppRoutes.profile,
+      builder: (context, state) => const ProfileScreen(),
     ),
   ];
 
