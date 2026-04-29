@@ -49,11 +49,7 @@ class ProductCard extends StatelessWidget {
                   width: double.infinity,
                   child: ElevatedButton(
                     onPressed: () {
-                      context.pushNamed(
-                        AppRoutes.profile,
-                        // pathParameters: {'id': '500'},
-                        // queryParameters: {'id': '999'},
-                      );
+                      context.pushNamed(AppRoutes.profile);
                     },
                     style: ElevatedButton.styleFrom(
                       backgroundColor: Colors.deepPurple,

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:starter_kit/core/widgets/common/bottom_tab.dart';
 
 class OrdersScreen extends StatelessWidget {
   const OrdersScreen({super.key});
@@ -13,6 +14,7 @@ class OrdersScreen extends StatelessWidget {
           style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold),
         ),
       ),
+      bottomNavigationBar: BottomTabs(),
     );
   }
 }

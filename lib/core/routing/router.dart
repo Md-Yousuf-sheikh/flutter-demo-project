@@ -3,6 +3,9 @@ import 'package:flutter/foundation.dart' show kDebugMode;
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
+import 'package:starter_kit/modules/appointment/appointment_screen.dart';
+import 'package:starter_kit/modules/location/location_screen.dart';
+import 'package:starter_kit/modules/orders/orders_screen.dart';
 import 'package:starter_kit/modules/profile/profile_screen.dart';
 import '../helpers/local_storage.dart';
 import '../../modules/home/home_screen.dart';
@@ -45,6 +48,21 @@ class AppRouter {
       path: PageRoutes.home,
       name: AppRoutes.home,
       builder: (context, state) => const HomeScreen(),
+    ),
+    GoRoute(
+      path: PageRoutes.appointment,
+      name: AppRoutes.appointment,
+      builder: (context, state) => const AppointmentScreen(),
+    ),
+    GoRoute(
+      path: PageRoutes.location,
+      name: AppRoutes.location,
+      builder: (context, state) => const LocationScreen(),
+    ),
+    GoRoute(
+      path: PageRoutes.orders,
+      name: AppRoutes.orders,
+      builder: (context, state) => const OrdersScreen(),
     ),
     GoRoute(
       path: PageRoutes.login,
