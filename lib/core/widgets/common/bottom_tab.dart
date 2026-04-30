@@ -20,8 +20,7 @@ class BottomTabs extends StatelessWidget {
     const iconColor = Colors.black;
     const activeColor = Colors.blue;
     const iconSize = 25.0;
-    const labelFontSize = 8.0;
-
+    const labelFontSize = 10.0;
 
     return BottomNavigationBar(
       currentIndex: _getCurrentIndex(),
@@ -30,6 +29,18 @@ class BottomTabs extends StatelessWidget {
       selectedItemColor: activeColor,
       selectedFontSize: labelFontSize,
       unselectedFontSize: labelFontSize,
+      selectedLabelStyle: TextStyle(
+        fontSize: labelFontSize,
+        fontWeight: FontWeight.bold,
+      ),
+      unselectedLabelStyle: TextStyle(
+        fontSize: labelFontSize,
+        fontWeight: FontWeight.normal,
+      ),
+
+      // backgroundColor: Colors.redAccent.shade200,
+
+      // enableFeedback: true,
       items: [
         BottomNavigationBarItem(
           icon: HugeIcon(
