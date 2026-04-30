@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:starter_kit/core/routing/routes.dart';
+import 'package:hugeicons/hugeicons.dart';
 
 class BottomTabs extends StatelessWidget {
   const BottomTabs({super.key});
@@ -46,22 +47,61 @@ class BottomTabs extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    const iconColor = Colors.black;
+    const activeColor = Colors.blue;
+    const iconSize = 25.0;
+    const labelFontSize = 8.0;
+
+    final currentIndex = _getCurrentIndex(context);
+
     return BottomNavigationBar(
-      currentIndex: _getCurrentIndex(context),
+      currentIndex: currentIndex,
       onTap: (index) => _onTap(context, index),
       type: BottomNavigationBarType.fixed,
-      items: const [
+      selectedItemColor: activeColor,
+      selectedFontSize: labelFontSize,
+      unselectedFontSize: labelFontSize,
+      items: [
         BottomNavigationBarItem(
-          icon: Icon(Icons.calendar_today),
+          icon: HugeIcon(
+            icon: HugeIcons.strokeRoundedAppointment01,
+            color: currentIndex == 0 ? activeColor : iconColor,
+            size: iconSize,
+          ),
           label: 'Appointment',
         ),
-        BottomNavigationBarItem(icon: Icon(Icons.map), label: 'Location'),
-        BottomNavigationBarItem(icon: Icon(Icons.home), label: 'Home'),
         BottomNavigationBarItem(
-          icon: Icon(Icons.shopping_cart),
+          icon: HugeIcon(
+            icon: HugeIcons.strokeRoundedMapsSearch,
+            color: currentIndex == 1 ? activeColor : iconColor,
+            size: iconSize,
+          ),
+          label: 'Location',
+        ),
+        BottomNavigationBarItem(
+          icon: HugeIcon(
+            icon: HugeIcons.strokeRoundedHome01,
+            color: currentIndex == 2 ? activeColor : iconColor,
+            size: iconSize,
+          ),
+          label: 'Home',
+        ),
+        BottomNavigationBarItem(
+          icon: HugeIcon(
+            icon: HugeIcons.strokeRoundedShoppingCartCheck02,
+            color: currentIndex == 3 ? activeColor : iconColor,
+            size: iconSize,
+          ),
           label: 'Orders',
         ),
-        BottomNavigationBarItem(icon: Icon(Icons.person), label: 'Profile'),
+        BottomNavigationBarItem(
+          icon: HugeIcon(
+            icon: HugeIcons.strokeRoundedUserStar02,
+            color: currentIndex == 4 ? activeColor : iconColor,
+            size: iconSize,
+          ),
+          label: 'Profile',
+        ),
       ],
     );
   }

@@ -15,10 +15,12 @@ dependencies:
 
   # State Management
   provider: ^6.1.2
+
   # UI
   flutter_screenutil: ^5.9.3
   cupertino_icons: ^1.0.8
   flutter_native_splash: ^2.4.7
+  hugeicons: ^0.0.7
 
   # Localization
   easy_localization: ^3.0.8
