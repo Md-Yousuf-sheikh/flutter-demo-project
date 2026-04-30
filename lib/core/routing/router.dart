@@ -11,6 +11,7 @@ import '../helpers/local_storage.dart';
 import '../../modules/home/home_screen.dart';
 import '../utils/constants.dart';
 import '../utils/enums/environment_enum.dart';
+import '../widgets/common/bottom_tab.dart';
 import 'routes.dart';
 
 class AppRouter {
@@ -45,34 +46,66 @@ class AppRouter {
     // Landing routes
     GoRoute(path: PageRoutes.root, redirect: (context, state) => null),
     GoRoute(
-      path: PageRoutes.home,
-      name: AppRoutes.home,
-      builder: (context, state) => const HomeScreen(),
-    ),
-    GoRoute(
-      path: PageRoutes.appointment,
-      name: AppRoutes.appointment,
-      builder: (context, state) => const AppointmentScreen(),
-    ),
-    GoRoute(
-      path: PageRoutes.location,
-      name: AppRoutes.location,
-      builder: (context, state) => const LocationScreen(),
-    ),
-    GoRoute(
-      path: PageRoutes.orders,
-      name: AppRoutes.orders,
-      builder: (context, state) => const OrdersScreen(),
-    ),
-    GoRoute(
       path: PageRoutes.login,
       name: AppRoutes.login,
       builder: (context, state) => const Scaffold(),
     ),
-    GoRoute(
-      path: PageRoutes.profile,
-      name: AppRoutes.profile,
-      builder: (context, state) => const ProfileScreen(),
+
+    // Main app with bottom navigation
+    StatefulShellRoute.indexedStack(
+      builder: (context, state, navigationShell) {
+        return Scaffold(
+          body: navigationShell,
+          bottomNavigationBar: BottomTabs(navigationShell: navigationShell),
+        );
+      },
+      branches: [
+        StatefulShellBranch(
+          routes: [
+            GoRoute(
+              path: PageRoutes.home,
+              name: AppRoutes.home,
+              builder: (context, state) => const HomeScreen(),
+            ),
+          ],
+        ),
+        StatefulShellBranch(
+          routes: [
+            GoRoute(
+              path: PageRoutes.appointment,
+              name: AppRoutes.appointment,
+              builder: (context, state) => const AppointmentScreen(),
+            ),
+          ],
+        ),
+        StatefulShellBranch(
+          routes: [
+            GoRoute(
+              path: PageRoutes.location,
+              name: AppRoutes.location,
+              builder: (context, state) => const LocationScreen(),
+            ),
+          ],
+        ),
+        StatefulShellBranch(
+          routes: [
+            GoRoute(
+              path: PageRoutes.orders,
+              name: AppRoutes.orders,
+              builder: (context, state) => const OrdersScreen(),
+            ),
+          ],
+        ),
+        StatefulShellBranch(
+          routes: [
+            GoRoute(
+              path: PageRoutes.profile,
+              name: AppRoutes.profile,
+              builder: (context, state) => const ProfileScreen(),
+            ),
+          ],
+        ),
+      ],
     ),
   ];
 

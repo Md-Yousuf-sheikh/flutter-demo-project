@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:starter_kit/core/widgets/common/bottom_tab.dart';
 import 'package:starter_kit/modules/home/widgets/offer_card.dart';
 
 import '../../core/models/product.dart';
@@ -67,7 +66,6 @@ class HomeScreen extends StatelessWidget {
           ],
         ),
       ),
-      bottomNavigationBar: BottomTabs(),
     );
     
   }

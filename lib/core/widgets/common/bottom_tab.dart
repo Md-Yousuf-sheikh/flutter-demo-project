@@ -1,48 +1,18 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
-import 'package:starter_kit/core/routing/routes.dart';
 import 'package:hugeicons/hugeicons.dart';
 
 class BottomTabs extends StatelessWidget {
-  const BottomTabs({super.key});
+  const BottomTabs({super.key, required this.navigationShell});
 
-  int _getCurrentIndex(BuildContext context) {
-    final location = GoRouterState.of(context).matchedLocation;
+  final StatefulNavigationShell navigationShell;
 
-    switch (location) {
-      case PageRoutes.appointment:
-        return 0;
-      case PageRoutes.location:
-        return 1;
-      case PageRoutes.home:
-        return 2;
-      case PageRoutes.orders:
-        return 3;
-      case PageRoutes.profile:
-        return 4;
-      default:
-        return 2;
-    }
+  int _getCurrentIndex() {
+    return navigationShell.currentIndex;
   }
 
-  void _onTap(BuildContext context, int index) {
-    switch (index) {
-      case 0:
-        context.go(PageRoutes.appointment);
-        break;
-      case 1:
-        context.go(PageRoutes.location);
-        break;
-      case 2:
-        context.go(PageRoutes.home);
-        break;
-      case 3:
-        context.go(PageRoutes.orders);
-        break;
-      case 4:
-        context.go(PageRoutes.profile);
-        break;
-    }
+  void _onTap(int index) {
+    navigationShell.goBranch(index);
   }
 
   @override
@@ -52,11 +22,10 @@ class BottomTabs extends StatelessWidget {
     const iconSize = 25.0;
     const labelFontSize = 8.0;
 
-    final currentIndex = _getCurrentIndex(context);
 
     return BottomNavigationBar(
-      currentIndex: currentIndex,
-      onTap: (index) => _onTap(context, index),
+      currentIndex: _getCurrentIndex(),
+      onTap: _onTap,
       type: BottomNavigationBarType.fixed,
       selectedItemColor: activeColor,
       selectedFontSize: labelFontSize,
@@ -65,7 +34,7 @@ class BottomTabs extends StatelessWidget {
         BottomNavigationBarItem(
           icon: HugeIcon(
             icon: HugeIcons.strokeRoundedAppointment01,
-            color: currentIndex == 0 ? activeColor : iconColor,
+            color: _getCurrentIndex() == 0 ? activeColor : iconColor,
             size: iconSize,
           ),
           label: 'Appointment',
@@ -73,7 +42,7 @@ class BottomTabs extends StatelessWidget {
         BottomNavigationBarItem(
           icon: HugeIcon(
             icon: HugeIcons.strokeRoundedMapsSearch,
-            color: currentIndex == 1 ? activeColor : iconColor,
+            color: _getCurrentIndex() == 1 ? activeColor : iconColor,
             size: iconSize,
           ),
           label: 'Location',
@@ -81,7 +50,7 @@ class BottomTabs extends StatelessWidget {
         BottomNavigationBarItem(
           icon: HugeIcon(
             icon: HugeIcons.strokeRoundedHome01,
-            color: currentIndex == 2 ? activeColor : iconColor,
+            color: _getCurrentIndex() == 2 ? activeColor : iconColor,
             size: iconSize,
           ),
           label: 'Home',
@@ -89,7 +58,7 @@ class BottomTabs extends StatelessWidget {
         BottomNavigationBarItem(
           icon: HugeIcon(
             icon: HugeIcons.strokeRoundedShoppingCartCheck02,
-            color: currentIndex == 3 ? activeColor : iconColor,
+            color: _getCurrentIndex() == 3 ? activeColor : iconColor,
             size: iconSize,
           ),
           label: 'Orders',
@@ -97,7 +66,7 @@ class BottomTabs extends StatelessWidget {
         BottomNavigationBarItem(
           icon: HugeIcon(
             icon: HugeIcons.strokeRoundedUserStar02,
-            color: currentIndex == 4 ? activeColor : iconColor,
+            color: _getCurrentIndex() == 4 ? activeColor : iconColor,
             size: iconSize,
           ),
           label: 'Profile',

@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:starter_kit/core/widgets/common/bottom_tab.dart';
 
 class LocationScreen extends StatelessWidget {
   const LocationScreen({super.key});
@@ -14,7 +13,6 @@ class LocationScreen extends StatelessWidget {
           style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold),
         ),
       ),
-      bottomNavigationBar: BottomTabs(),
     );
   }
 }

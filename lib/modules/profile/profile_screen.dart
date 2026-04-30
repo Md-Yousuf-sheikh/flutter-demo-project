@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:starter_kit/core/widgets/common/bottom_tab.dart';
 
 class ProfileScreen extends StatefulWidget {
   const ProfileScreen({super.key});
@@ -34,7 +33,6 @@ class _ProfileScreenState extends State<ProfileScreen> {
         },
         child: const Icon(Icons.add),
       ),
-      bottomNavigationBar: BottomTabs(),
     );
   }
 }
