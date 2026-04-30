@@ -30,10 +30,11 @@ class ProfileListCard extends StatelessWidget {
                 width: 44,
                 height: 44,
                 decoration: BoxDecoration(
-                  color: Colors.purpleAccent.withOpacity(0.15),
+                  // ignore: deprecated_member_use
+                  color: Colors.purpleAccent.withOpacity(0.1),
                   borderRadius: BorderRadius.circular(12),
                 ),
-                child: Icon(icon, color: Colors.purpleAccent, size: 24),
+                child: Icon(icon, color: Colors.black, size: 24),
               ),
               const SizedBox(width: 16),
 

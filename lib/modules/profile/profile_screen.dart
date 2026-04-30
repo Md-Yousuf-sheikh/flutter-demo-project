@@ -17,6 +17,47 @@ class _ProfileScreenState extends State<ProfileScreen> {
   // Widget (pr)
   // BottomTabs (stl) - common widget
 
+  final List<Map<String, dynamic>> accountItems = [
+    {
+      'title': 'Address',
+      'icon': HugeIcons.strokeRoundedLocation01,
+      'onTap': () {},
+    },
+    {
+      'title': 'Payment Info',
+      'icon': HugeIcons.strokeRoundedCreditCard,
+      'onTap': () {},
+    },
+  ];
+
+  final List<Map<String, dynamic>> appItems = [
+    {
+      'title': 'Notifications',
+      'icon': HugeIcons.strokeRoundedNotification01,
+      'onTap': () {},
+    },
+    {
+      'title': 'Help & Support',
+      'icon': HugeIcons.strokeRoundedHelpCircle,
+      'onTap': () {},
+    },
+    {
+      'title': 'Terms & Conditions',
+      'icon': HugeIcons.strokeRoundedLegalDocument01,
+      'onTap': () {},
+    },
+    {
+      'title': 'Privacy Policy',
+      'icon': HugeIcons.strokeRoundedShield01,
+      'onTap': () {},
+    },
+    {
+      'title': 'Logout',
+      'icon': HugeIcons.strokeRoundedLogout01,
+      'onTap': () {},
+    },
+  ];
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -177,15 +218,12 @@ class _ProfileScreenState extends State<ProfileScreen> {
               ),
             ),
             const SizedBox(height: 15),
-            ProfileListCard(
-              title: 'Address',
-              icon: HugeIcons.strokeRoundedShoppingCartCheck02,
-              onTap: () {},
-            ),
-            ProfileListCard(
-              title: 'Payment Info',
-              icon: HugeIcons.strokeRoundedShoppingCartCheck02,
-              onTap: () {},
+            ...accountItems.map(
+              (item) => ProfileListCard(
+                title: item['title'] as String,
+                icon: item['icon'] as IconData,
+                onTap: item['onTap'] as VoidCallback,
+              ),
             ),
             const SizedBox(height: 15),
             Container(
@@ -198,30 +236,12 @@ class _ProfileScreenState extends State<ProfileScreen> {
               ),
             ),
             const SizedBox(height: 15),
-            ProfileListCard(
-              title: 'Notifications',
-              icon: HugeIcons.strokeRoundedShoppingCartCheck02,
-              onTap: () {},
-            ),
-            ProfileListCard(
-              title: 'Help & Support',
-              icon: HugeIcons.strokeRoundedShoppingCartCheck02,
-              onTap: () {},
-            ),
-            ProfileListCard(
-              title: 'Terms & Conditions',
-              icon: HugeIcons.strokeRoundedShoppingCartCheck02,
-              onTap: () {},
-            ),
-            ProfileListCard(
-              title: 'Privacy Policy',
-              icon: HugeIcons.strokeRoundedShoppingCartCheck02,
-              onTap: () {},
-            ),
-            ProfileListCard(
-              title: 'Logout',
-              icon: HugeIcons.strokeRoundedShoppingCartCheck02,
-              onTap: () {},
+            ...appItems.map(
+              (item) => ProfileListCard(
+                title: item['title'] as String,
+                icon: item['icon'] as IconData,
+                onTap: item['onTap'] as VoidCallback,
+              ),
             ),
           ],
         ),
