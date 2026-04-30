@@ -1,5 +1,8 @@
 import 'package:flutter/material.dart';
+import 'dart:io';
+
 import 'package:hugeicons/hugeicons.dart';
+import 'package:image_picker/image_picker.dart';
 import 'package:starter_kit/modules/profile/widgets/profile_list_card.dart';
 
 class ProfileScreen extends StatefulWidget {
@@ -30,6 +33,9 @@ class _ProfileScreenState extends State<ProfileScreen> {
     },
   ];
 
+  final ImagePicker _picker = ImagePicker();
+  XFile? _profileImage;
+
   final List<Map<String, dynamic>> appItems = [
     {
       'title': 'Notifications',
@@ -57,6 +63,20 @@ class _ProfileScreenState extends State<ProfileScreen> {
       'onTap': () {},
     },
   ];
+
+  Future<void> _pickProfileImage() async {
+    final XFile? image = await _picker.pickImage(
+      source: ImageSource.gallery,
+      imageQuality: 80,
+      maxWidth: 600,
+    );
+
+    if (image != null) {
+      setState(() {
+        _profileImage = image;
+      });
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -91,19 +111,30 @@ class _ProfileScreenState extends State<ProfileScreen> {
             // avatar
             CircleAvatar(
               radius: 40,
-              backgroundImage: NetworkImage(
-                'https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mnx8cHJvZmlsZXxlbnwwfHwwfHx8MA%3D%3D&auto=format&fit=crop&w=500&q=60',
-              ),
+              backgroundImage: _profileImage != null
+                  ? FileImage(File(_profileImage!.path)) as ImageProvider
+                  : const NetworkImage(
+                      'https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mnx8cHJvZmlsZXxlbnwwfHwwfHx8MA%3D%3D&auto=format&fit=crop&w=500&q=60',
+                    ),
               child: Align(
                 alignment: Alignment.bottomRight,
                 child: Container(
+                  margin: const EdgeInsets.only(bottom: 2, right: 2),
                   decoration: BoxDecoration(
                     color: Colors.purpleAccent,
                     shape: BoxShape.circle,
+                    boxShadow: const [
+                      BoxShadow(
+                        color: Colors.black26,
+                        blurRadius: 4,
+                        offset: Offset(0, 2),
+                      ),
+                    ],
                   ),
                   height: 30,
+                  width: 30,
                   child: IconButton(
-                    onPressed: () {},
+                    onPressed: _pickProfileImage,
                     icon: const Icon(Icons.edit, size: 18, color: Colors.white),
                     padding: const EdgeInsets.all(2),
                     constraints: const BoxConstraints(),

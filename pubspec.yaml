@@ -27,6 +27,7 @@ dependencies:
 
   # Routing
   go_router: ^17.0.0
+  image_picker: ^0.8.8+2
 
   # Networking
   dio: ^5.9.0
